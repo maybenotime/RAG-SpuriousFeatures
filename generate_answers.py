@@ -1,0 +1,123 @@
+import requests
+import json
+import re
+from typing import List
+from utils import *
+from transformers import AutoTokenizer
+from tqdm import tqdm
+
+
+def parse_arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="request local and remote API service to inference")
+    parser.add_argument('--url', type=str, help='request path for local vllm server')
+    parser.add_argument('--search_result_path', type=str, help='Path to the JSON retrieved results')
+    parser.add_argument('--save_path', type=str, help='Path to save the JSON retrieved results with generated answer')
+    parser.add_argument('--tokenizer', type=str, help='Identifier for LLMs tokenizer')
+    parser.add_argument("--instructed_version", type=str2bool, help="identify base model and instruct model to choose suitable prompt template")
+    parser.add_argument("--closebook", type=str2bool, help="answer query based on internal knowledge or external knowledge")
+    args =  parser.parse_args()
+
+    return args
+
+def construct_QA_prompts_for_quantify(query: str, doc_str: str, instructed_version: bool, tokenizer: AutoTokenizer) -> str:
+    instructions = "You are given a question and you MUST respond by EXTRACTING the answer (max 5 tokens) from the provided document. If the document does not contain the answer, respond with NO-RES. "
+    
+    if instructed_version:
+        prompts = f"""{instructions}\nDocuments:\n{doc_str}\nQuestion: {query}"""  
+        messages = [
+        {"role": "user", "content": prompts},
+        ]
+        prompts = tokenizer.apply_chat_template(messages, tokenize=False)
+    else:
+        prompts = f"""{instructions}\nDocuments:\n{doc_str}\nQuestion: {query}\nAnswer:""" 
+
+    return prompts
+
+
+def construct_QA_prompts(query: str, doc_str: str, instructed_version: bool) -> str:
+    instructions = "You are given a question and you MUST respond by EXTRACTING the answer (max 5 tokens) from the provided document. If the document does not contain the answer, respond with NO-RES. "
+    
+    if instructed_version:
+        prompts = f"""{instructions}\nDocuments:\n{doc_str}\nQuestion: {query}"""  
+        messages = [
+        {"role": "user", "content": prompts},
+        ]
+        prompts = tokenizer.apply_chat_template(messages, tokenize=False)
+    else:
+        prompts = f"""{instructions}\nDocuments:\n{doc_str}\nQuestion: {query}\nAnswer:""" 
+
+    return prompts
+
+def close_book_answer(query: str, instructed_version: bool) -> str:
+    """answer the query based on internal knowledge"""
+    instructions = "You are given a question and you MUST respond with a short answer (max 5 tokens) based on your internal knowledge. If you do not know the answer, please respond with NO-RES."
+    
+    if instructed_version:
+        prompts = f"""{instructions}\nQuestion: {query}"""  
+        messages = [
+        {"role": "user", "content": prompts},
+        ]
+        prompts = tokenizer.apply_chat_template(messages, tokenize=False)
+
+    else:
+        prompts = f"""{instructions}\nQuestion: {query}\nAnswer:""" 
+
+    return prompts
+
+def request_vllm_endpoint(url:str, prompts:List[str], max_tokens:int=512, temperature:float=0.1, top_p:float=0.9, logprobs:bool=False) -> List[str]:
+    
+    request_data = {
+        "prompt": prompts,
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+        "top_p": top_p,
+        "logprobs": logprobs
+    }
+    
+    response = requests.post(url, json=request_data)
+    results = json.loads(response.text)     # read the inference result
+    
+    return results
+
+def extract_llama3_results(text: str) -> str:
+    pattern = r'<\|start_header_id\|>assistant<\|end_header_id\|>(.*)'
+    match = re.search(pattern, text, re.DOTALL)
+    if match:
+        result = match.group(1).strip() 
+        return result
+    return None 
+
+
+
+if __name__ == '__main__':
+    
+    args = parse_arguments()
+    
+    data = read_json(args.search_result_path)
+    tokenizer = AutoTokenizer.from_pretrained(args.tokenizer)
+    
+    if args.closebook:
+        prompts = [close_book_answer(example['question'], args.instructed_version) for example in data]
+        results = request_vllm_endpoint(args.url, prompts)
+        for example, prediction in zip(data, results):
+            if 'Llama-3.1' in args.tokenizer:
+                example['closebook' + '_' + args.tokenizer] = extract_llama3_results(prediction)
+            else:
+                example['closebook' + '_' + args.tokenizer] = prediction
+    else:
+        for example in tqdm(data):
+            query = example['question']
+            docs = example['ctxs']
+            
+            prompts = [construct_QA_prompts(query,doc['title'] + " " + doc['text'] if len(doc['title']) > 0 else doc['text'], args.instructed_version) for doc in docs]
+            results = request_vllm_endpoint(args.url, prompts)
+            
+            for doc, prediction in zip(docs, results):
+                if 'Llama-3.1' in args.tokenizer:             #record the answer generated by Llama3.1
+                    doc[args.tokenizer] = extract_llama3_results(prediction)
+                else:
+                    doc[args.tokenizer] = prediction          #record the answer generated by Mistral
+    
+    
+    write_json(data, args.save_path)
+  
