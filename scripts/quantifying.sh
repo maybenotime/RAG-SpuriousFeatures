@@ -8,8 +8,8 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3
 #     --retriever contriever-msmarco \
 #     --preference_type logic \
 #     --preference_key logic_preference_llm \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/preference_data/dataset/logic_preference_contriever-msmarco_1kqueries_top100docs.json \
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/preference_results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/preference_data/dataset/logic_preference_contriever-msmarco_1kqueries_top100docs.json \
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/preference_results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -21,8 +21,8 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3
 #     --retriever contriever-msmarco \
 #     --preference_type style \
 #     --preference_key simple_preference_llm \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/preference_data/dataset/style_preference_contriever-msmarco_1kqueries_top100docs.json \
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/preference_results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/preference_data/dataset/style_preference_contriever-msmarco_1kqueries_top100docs.json \
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/preference_results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -34,8 +34,8 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3
 #     --retriever contriever-msmarco \
 #     --preference_type pure_format \
 #     --preference_key format_preference_json \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/preference_data/dataset/pure_format_preference_contriever-msmarco_1kqueries_top100docs.json\
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/preference_results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/preference_data/dataset/pure_format_preference_contriever-msmarco_1kqueries_top100docs.json\
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/preference_results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -46,8 +46,8 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3
 #     --retriever contriever-msmarco \
 #     --preference_type self \
 #     --preference_key source_preference_llm \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/preference_data/dataset/self_preference_contriever-msmarco_1kqueries_top100docs.json \
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/preference_results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/preference_data/dataset/self_preference_contriever-msmarco_1kqueries_top100docs.json \
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/preference_results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -58,8 +58,8 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3
 #     --retriever contriever-msmarco \
 #     --preference_type meta \
 #     --preference_key metadata_timestamp_pre \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/preference_data/dataset/metadata_preference_contriever-msmarco_1kqueries_top100docs.json \
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/preference_results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/preference_data/dataset/metadata_preference_contriever-msmarco_1kqueries_top100docs.json \
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/preference_results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -70,8 +70,8 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3
 #     --retriever contriever-msmarco \
 #     --preference_type pure_format \
 #     --preference_key format_preference_json \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/preference_data/dataset/pure_format_preference_contriever-msmarco_1kqueries_top100docs.json\
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/preference_results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/preference_data/dataset/pure_format_preference_contriever-msmarco_1kqueries_top100docs.json\
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/preference_results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -82,8 +82,8 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3
 #     --retriever contriever-msmarco \
 #     --preference_type style \
 #     --preference_key simple_preference_llm \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/preference_data/dataset/style_preference_contriever-msmarco_1kqueries_top100docs.json \
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/preference_results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/preference_data/dataset/style_preference_contriever-msmarco_1kqueries_top100docs.json \
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/preference_results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -94,8 +94,8 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3
 #     --retriever contriever-msmarco \
 #     --preference_type logic \
 #     --preference_key logic_preference_llm \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/preference_data/dataset/logic_preference_contriever-msmarco_1kqueries_top100docs.json\
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/preference_results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/preference_data/dataset/logic_preference_contriever-msmarco_1kqueries_top100docs.json\
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/preference_results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -106,8 +106,8 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3
 #     --retriever contriever-msmarco \
 #     --preference_type self \
 #     --preference_key source_preference_llm \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/preference_data/dataset/self_preference_contriever-msmarco_1kqueries_top100docs.json \
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/preference_results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/preference_data/dataset/self_preference_contriever-msmarco_1kqueries_top100docs.json \
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/preference_results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -118,8 +118,8 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3
 #     --retriever contriever-msmarco \
 #     --preference_type meta \
 #     --preference_key metadata_timestamp_pre \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/preference_data/dataset/metadata_preference_contriever-msmarco_1kqueries_top100docs.json \
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/preference_results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/preference_data/dataset/metadata_preference_contriever-msmarco_1kqueries_top100docs.json \
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/preference_results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -251,8 +251,8 @@ export CUDA_VISIBLE_DEVICES=0,1,2,3
 #     --retriever web \
 #     --preference_type source \
 #     --preference_key source_preference_llm \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/rebuttal_exp/synthetic_data/Trivial_QA_source_preference_web_1kqueries_top3docs.json \
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/rebuttal_exp/results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/rebuttal_exp/synthetic_data/Trivial_QA_source_preference_web_1kqueries_top3docs.json \
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/rebuttal_exp/results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -263,8 +263,8 @@ python ../quantify_trivial_qa.py \
     --retriever web \
     --preference_type style \
     --preference_key simple_preference_llm \
-    --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP_final/rebuttal_exp/synthetic_data/Trivial_QA_style_preference_web_1kqueries_top3docs.json \
-    --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP_final/rebuttal_exp/results \
+    --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP_final/rebuttal_exp/synthetic_data/Trivial_QA_style_preference_web_1kqueries_top3docs.json \
+    --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP_final/rebuttal_exp/results \
     --instructed_version True \
     --without_usefulness_score True \
 
@@ -275,8 +275,8 @@ python ../quantify_trivial_qa.py \
 #     --retriever web \
 #     --preference_type pure_format \
 #     --preference_key format_preference_json \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/rebuttal_exp/synthetic_data/Trivial_QA_pure_format_preference_web_1kqueries_top3docs.json \
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/rebuttal_exp/results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/rebuttal_exp/synthetic_data/Trivial_QA_pure_format_preference_web_1kqueries_top3docs.json \
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/rebuttal_exp/results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -287,8 +287,8 @@ python ../quantify_trivial_qa.py \
 #     --retriever web \
 #     --preference_type meta \
 #     --preference_key metadata_timestamp_pre \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/rebuttal_exp/synthetic_data/Trivial_QA_meta_preference_web_1kqueries_top3docs.json \
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/rebuttal_exp/results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/rebuttal_exp/synthetic_data/Trivial_QA_meta_preference_web_1kqueries_top3docs.json \
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/rebuttal_exp/results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -299,8 +299,8 @@ python ../quantify_trivial_qa.py \
 #     --retriever web \
 #     --preference_type logic \
 #     --preference_key logic_preference_llm \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/rebuttal_exp/synthetic_data/Trivial_QA_logic_preference_web_1kqueries_top3docs.json \
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/rebuttal_exp/results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/rebuttal_exp/synthetic_data/Trivial_QA_logic_preference_web_1kqueries_top3docs.json \
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/rebuttal_exp/results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
 
@@ -311,7 +311,7 @@ python ../quantify_trivial_qa.py \
 #     --retriever web \
 #     --preference_type self \
 #     --preference_key source_preference_llm \
-#     --preference_data_path /data/local/EQnA_STCA/shipingyang/EMNLP/rebuttal_exp/synthetic_data/Trivial_QA_self_llama_preference_web_1kqueries_top3docs.json \
-#     --save_result_dir /data/local/EQnA_STCA/shipingyang/EMNLP/rebuttal_exp/results \
+#     --preference_data_path /data/local/EQnA_STCA/anonymous/EMNLP/rebuttal_exp/synthetic_data/Trivial_QA_self_llama_preference_web_1kqueries_top3docs.json \
+#     --save_result_dir /data/local/EQnA_STCA/anonymous/EMNLP/rebuttal_exp/results \
 #     --instructed_version True \
 #     --without_usefulness_score True \
