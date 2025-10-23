@@ -24,8 +24,8 @@ from azure.identity import DefaultAzureCredential
 
 os.environ["USE_PAPYRUS"] = "true"
 
-DEFAULT_USER_AAD_SCOPE = "api://5fe538a8-15d5-4a84-961e-be66cd036687/.default"
-PAPYRUS_DEFAULT_ENDPOINT = "https://WestUS2.papyrus.binginternal.com/"
+DEFAULT_USER_AAD_SCOPE = ""
+PAPYRUS_DEFAULT_ENDPOINT = ""
 PAPYRUS_MODEL_MAPPING = {
     "gpt-4o-mini": "gpt4omini",
     "gpt-4o": "gpt4obing",
